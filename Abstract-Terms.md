@@ -25,7 +25,8 @@ An example would be:
 X = actor{ id: 1 }
 X/actor{id: 1, info: info_component{name: 'Bob'}, physics: {position: p(2, 4)}, actor: {type: player }}}
 % Cast to physical_entity, which is more abstract than actor
-Y = physical_entity{ id: 1, info: info_component{name: 'Bob'}, physics: {position: p(2, 4)}}
+Y = physical_entity{ id: 1 }
+Y/physical_entity{ id: 1, info: info_component{name: 'Bob'}, physics: {position: p(2, 4)}}
 ```
 
 The syntax is much more powerful than that, however. Combined with expansions, it allows me to write macros such as:
