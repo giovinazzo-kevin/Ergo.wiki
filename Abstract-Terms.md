@@ -37,6 +37,15 @@ The syntax is much more powerful than that, however. Combined with expansions, i
 ```
 Which are then used like this:
 ```Prolog
+% Pattern matching the result of the expansion, which will only match the player's turn
 action:actor_turn_started(_{actor: @player}) :- 
 	do_stuff.
+
+% Obtaining the most recent value of a property after changing its value
+...
+_X = actor{ id: 1 },
+P1 = _X.physics.position,
+move(_X, p(0, 0)),
+P2 = _X.physics.position.
+P1/p(10, 5) ; P2/p(0, 0)
 ```
