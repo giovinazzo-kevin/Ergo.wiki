@@ -42,7 +42,6 @@ action:actor_turn_started(_{actor: @player}) :-
 	do_stuff.
 
 % Obtaining the most recent value of a property after changing its value
-...
 _X = actor{ id: 1 },
 P1 = _X.physics.position,
 move(_X, p(0, 0)),
