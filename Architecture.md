@@ -88,8 +88,26 @@ Ergo runs on a high-level virtual machine that executes `Op`s -- C# delegates of
 
 The VM implements Prolog semantics, though it is not an implementation of the Warren Abstract Machine. It can run in `Batch` and in `Interactive` mode: the former will compute all solutions before returning, while the latter wraps the core loop in an enumerator and yields solutions one at a time as they are generated.
 
-Regardless, all you need to get a VM running is a knowledge base. At that point, you can:
+Regardless, all you need to get a VM running is a knowledge base. At that point, you can do:
+
 ```csharp
+var vm = new ErgoVM(kb, VMFlags.Standard, DecimalType.CliDecimal);
+var query = kb.InterpreterScope.Parse<Query>(queryString)
+    .GetOrThrow(new InvalidOperationException());
+vm.Query = vm.CompileQuery(query);
+// --- Run in Batch mode --- 
+vm.Run();
+// At this point, all solutions have been computed and the query has finished executing.
+foreach(var sol in vm.Solutions)
+{
+   // ...
+}
+// --- Run in Interactive mode --- 
+foreach(var sol in vm.RunInteractive())
+{
+   // At this point, only the first solution has been computed.
+   // Upon yielding, the vm will backtrack and try the next choice point.
+}
 ```
 
 
