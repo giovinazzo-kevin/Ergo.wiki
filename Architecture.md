@@ -24,6 +24,8 @@ The parser is also managed internally by the [Interpreter](#Interpreter) as it l
 
 ## Abstract Terms
 
+_(See also: [Abstract Terms](https://github.com/G3Kappa/Ergo/wiki/Abstract-Terms))_
+
 Abstract Terms are custom Ergo objects specified and implemented in C# and bundled with their own `AbstractTermParser`s. 
 
 Abstract Terms implement the `ITerm` interface through the `AbstractTerm` base class, overriding standard behavior like unification and substitution and enabling the efficient representation of types such as `List`s, `Tuple`s, `Set`s and `Dict`s. 
