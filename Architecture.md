@@ -91,10 +91,13 @@ The VM implements Prolog semantics, though it is not an implementation of the Wa
 Regardless, all you need to get a VM running is a knowledge base. At that point, you can do:
 
 ```csharp
+// --- Initialize VM ---
 var vm = new ErgoVM(kb, VMFlags.Standard, DecimalType.CliDecimal);
 var query = kb.InterpreterScope.Parse<Query>(queryString)
     .GetOrThrow(new InvalidOperationException());
 vm.Query = vm.CompileQuery(query);
+
+
 // --- Run in Batch mode --- 
 vm.Run();
 // At this point, all solutions have been computed and the query has finished executing.
@@ -102,6 +105,8 @@ foreach(var sol in vm.Solutions)
 {
    // ...
 }
+
+
 // --- Run in Interactive mode --- 
 foreach(var sol in vm.RunInteractive())
 {
