@@ -116,4 +116,21 @@ foreach(var sol in vm.RunInteractive())
 
 ## Compilation
 
+Compilation of predicates and queries is handled by the `Compiler` library, which responds to the `KnowledgeBaseCreated` and `QuerySubmitted` events.
+
+Compilation is divided in roughly three steps:
+
+1. Dependency analysis: a `DependencyGraph` is built from the knowledge base, identifying cyclical terms and builtin calls
+2. Execution planning: the query (or predicate body) is converted into an `ExecutionGraph` where each node maps to a control flow operation, a builtin call, or a cyclical call.
+    1. Static analysis is then performed on the graph, which is optimized and transformed down to the nodes that actually contribute to the solution.
+3. Op Compilation: the optimized graph is finally compiled (and cached) into an `Op` that targets the VM.
+
 # Shell
+
+The shell is the standard interactive terminal Ergo environment. It provides functionality through [Shell Commands](#Commands) and handles I/O.
+
+The REPL is asynchronous and works by passing around a `ShellScope` to the command being dispatched.
+
+## Commands
+
+Commands are added at the Facade level or at the Shell level. They are identified by a regular expression and a priority integer.
