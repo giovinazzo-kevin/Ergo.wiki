@@ -1,5 +1,3 @@
-# Abstract Terms
-
 In Ergo, in addition to the standard Prolog terms—**atoms**, **variables**, and **complex terms**—there exists a specialized term type known as *abstract*. These are designed for extending canonical representations by encapsulating additional semantics. Ergo uses abstract terms to implement some advanced data structures: **Lists**, **Sets**, **Tuples**, and **Dictionaries**. Each of these types supports two syntactic variations: the canonical form and a syntactic sugar form, which unify mutually.
 
 Abstract terms themselves need to implement the `AbstractTerm` base class, or extend one of the base abstract term types: `AbstractList`, `List`, `Set`, `NTuple` and `Dict`. This makes them first-class `ITerm`s on par with atoms, variables and complex terms, so you can use the same kind of pattern matching to test their type, except that they also benefit from inheritance.
