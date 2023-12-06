@@ -34,7 +34,7 @@ Abstract Terms implement the `ITerm` interface through the `AbstractTerm` base c
 
 The `ErgoInterpreter` is primarily responsible for loading modules from disk and creating an `InterpreterScope`, an important structure that represents the current module tree and encapsulates [error-handling](#Exceptions) and [event-forwarding](#Events) logic.
 
-Loading a module is divided in two steps: first, the [Directives](Interpreter-Directives) are parsed and executed. This includes operator declarations and module imports. Then, the module is parsed and its knowledge base is populated. At this point, a `ModuleLoadedEvent` is raised, notifying all the libraries that are visible from the current scope. 
+Loading a module is divided in two steps: first, the [Directives](Interpreter-Directives) are parsed and executed. This includes operator declarations and module imports. Then, the module is parsed and its knowledge base is populated. At this point, a `ModuleLoadedEvent` is raised, notifying all libraries that are visible from the current scope. 
 
 For example, the `Tabling` library defines a `tabled/1` directive and responds to the `ModuleLoadedEvent` (among others). By using the directive to mark specific predicates, it is then possible to transform those predicates at a later point (in this case, as soon as they are loaded).
 
@@ -46,11 +46,37 @@ The ExceptionHandler needs to be explicitly referenced when performing an action
 
 ## Libraries
 
+Libraries are the C# counterpart to Ergo modules. A library is scoped to a module and has two main responsibilities:
+
+- Exporting directives and built-ins
+- Reacting to events forwarded by the `InterpreterScope`
+
+Libraries can be added at the Facade level, at the Interpreter level and at the Module level depending on how much granularity is needed. It should be noted, however, that once a query is compiled it will target whatever libraries were available to it at the time of compilation.
+
 ### Interpreter Directives
+
+Directives inform the interpreter and their parent library on *how* to load modules. They modify the `InterpreterScope` directly, and are executed while a module is being loaded.
+
+You can create custom directives and export them through a library, at which point they will be available to all modules referencing the library's module.
 
 ### Built-Ins
 
+Built-Ins are predicates written in C# that can be compiled to the `ErgoVM` directly. Like directives, they are exported by a library. Built-Ins have some advantages over standard Ergo predicates:
+
+- They can be variadic (up to `N` arguments)
+  - Right now, `N` is a constant equal to `255` but that might change in the future
+- They can be optimized, sometimes even optimized *away*, with ad-hoc logic
+- They are *then* compiled down to efficient and specialized C# delegates that can exploit the VM to its full extent
+  - This includes special facilities like Solution Generators (which optimize large iterators, like `for/4` does)
+- The compiled `Op`s are cached before runtime, and can be reused both at runtime *and* to speed up query compilation
+
+It should be noted that most Ergo code is compiled down to control flow, built-in calls and cyclical calls. So there is virtually no overhead to writing Ergo predicates, especially if they're tail-recursive; but sometimes you need to implement some higher-level or side-effecting logic, or some particular optimizations -- that's when you want to write a built-in.
+
 ### Events
+
+A very simple event system is made available through the `InterpreterScope` which, acting as a repository of modules, signals all _visible_ libraries when a particular `ErgoEvent` is raised. Libraries are then responsible for handling the event.
+
+Note: in this context, libraries are sorted by their `LoadOrder`. Lower values will respond to the event earlier than higher values.
 
 # Virtual Machine
 
