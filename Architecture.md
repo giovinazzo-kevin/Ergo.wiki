@@ -32,11 +32,15 @@ Abstract Terms implement the `ITerm` interface through the `AbstractTerm` base c
 
 # Interpreter
 
-The `ErgoInterpreter` is primarily responsible for loading modules from disk and creating an `InterpreterScope`, an important structure that represents the current module tree and encapsulates [error-handling](#Exceptions) and [event-forwarding](#Events) logic.
+The `ErgoInterpreter` is primarily responsible for loading modules from disk and creating an `InterpreterScope`, an important structure that represents the current module tree and encapsulates [error-handling](#Exceptions) and [event-forwarding](#Events) logic. It is also necessary to create [Knowledge Bases](#Knowledge-Base).
 
-Loading a module is divided in two steps: first, the [Directives](Interpreter-Directives) are parsed and executed. This includes operator declarations and module imports. Then, the module is parsed and its knowledge base is populated. At this point, a `ModuleLoadedEvent` is raised, notifying all libraries that are visible from the current scope. 
+Loading a module is divided in two steps: first, the [Directives](Interpreter-Directives) are parsed and executed. This includes operator declarations and module imports. Then, the module is parsed and its internal knowledge base is populated. At this point, a `ModuleLoadedEvent` is raised, notifying all libraries that are visible from the current scope. Later on, when the `InterpreterScope` is finalized, it can be used to create a proper knowledge base and raise the `KnowledgeBaseCreatedEvent` which will trigger expansions and the compiler.
 
 For example, the `Tabling` library defines a `tabled/1` directive and responds to the `ModuleLoadedEvent` (among others). By using the directive to mark specific predicates, it is then possible to transform those predicates at a later point (in this case, as soon as they are loaded).
+
+## Knowledge Base
+
+A specialized database-like structure that stores predicates, some of which may be dynamically added or removed at runtime. It exposes methods such as `AssertA`, `AssertZ`, `Retract`, `RetractAll` and `GetMatches`.
 
 ## Exceptions
 
@@ -61,7 +65,7 @@ You can create custom directives and export them through a library, at which poi
 
 ### Built-Ins
 
-Built-Ins are predicates written in C# that can be compiled to the `ErgoVM` directly. Like directives, they are exported by a library. Built-Ins have some advantages over standard Ergo predicates:
+Built-Ins are predicates written in C# that can be compiled against the `ErgoVM`. Like directives, they are exported by a library. Built-Ins have some advantages over standard Ergo predicates:
 
 - They can be variadic (up to `N` arguments)
   - Right now, `N` is a constant equal to `255` but that might change in the future
@@ -80,7 +84,14 @@ Note: in this context, libraries are sorted by their `LoadOrder`. Lower values w
 
 # Virtual Machine
 
-Ergo runs on a high-level virtual machine that executes `Op`s -- C# delegates.
+Ergo runs on a high-level virtual machine that executes `Op`s -- C# delegates of the form `void Op(ErgoVM vm)`.
+
+The VM implements Prolog semantics, though it is not an implementation of the Warren Abstract Machine. It can run in `Batch` and in `Interactive` mode: the former will compute all solutions before returning, while the latter wraps the core loop in an enumerator and yields solutions one at a time as they are generated.
+
+Regardless, all you need to get a VM running is a knowledge base. At that point, you can:
+```csharp
+```
+
 
 ## Compilation
 
