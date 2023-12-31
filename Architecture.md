@@ -76,6 +76,10 @@ Built-Ins are predicates written in C# that can be compiled against the `ErgoVM`
 
 It should be noted that most Ergo code is compiled down to control flow, built-in calls and cyclical calls. So there is virtually no overhead to writing Ergo predicates, especially if they're tail-recursive; but sometimes you need to implement some higher-level or side-effecting logic, or some particular optimizations -- that's when you want to write a built-in.
 
+#### Predicate.FromOp
+
+It is also possible to create predicates that will always compile to the specified `Op` via `Predicate.FromOp`. These predicates are analogous to anonymous built-ins, but due to their nature they can't be optimized at the graph level. However, they also don't come with the usual boilerplate that prepares the VM's registers before making a call, which makes them faster in some scenarios.
+
 ### Events
 
 A very simple event system is made available through the `InterpreterScope` which, acting as a repository of modules, signals all _visible_ libraries when a particular `ErgoEvent` is raised. Libraries are then responsible for handling the event.
