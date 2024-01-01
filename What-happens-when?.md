@@ -63,7 +63,7 @@ This is when dynamic predicates are resolved and matched against the knowledge b
 
 ### Unification Time
 
-This is when the custom unification logic of Abstract Terms is invoked as a result of a call to `unify/2`.
+This is when the custom unification logic of Abstract Terms is invoked as a result of a call to `unify/2` (if they weren't optimized away at an earlier step).
 
 ### Solution Generation Time
 
