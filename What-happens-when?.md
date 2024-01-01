@@ -60,3 +60,10 @@ Its state is managed through various registers.
 
 This is when the compile-time state of a goal is unified with the VM's current environment (via the arguments register).  
 This is when dynamic predicates are resolved and matched against the knowledge base (if they have static clauses, those are compiled as expected and the result is branched with a node that will resolve only the dynamic clauses).
+
+### Solution Generation Time
+
+Some large enumerators may optimize solution generation in determinate, non-side-effecting paths by delegating the computation of the value to when that value is actually accessed through an iterator.  
+For example, the query `for(_I, 0, 1000000000000), J := _I * 2` will create a solution generator that computes `J := _I * 2` only when that specific solution is being yielded, and not a second earlier.
+
+This optimization is, in theory, transparent and shouldn't cause problems _if_ the affected predicates are correctly marked as determinate and/or impure. Otherwise, it might cause some confusing behavior (though it would most certainly be classified as a bug since the solution is simply to flag that predicate appropriately).
