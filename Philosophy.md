@@ -15,4 +15,4 @@ Elegance should be sacrificed for performance when the gains are nontrivial.
 
 # Painless Debugging
 
-(TODO)
+(TODO; debugging is painful at the moment)
