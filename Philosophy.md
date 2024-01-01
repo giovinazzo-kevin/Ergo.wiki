@@ -1,7 +1,7 @@
 # Ease of Extensibility
 
 Ergo should be easy to extend, modify, tweak or adapt to any use case.  
-It should achieve this by being highly modular and by having a flexible syntax.
+It should achieve this by being highly modular and by having a flexible syntax.  
 Its internals should be readily accessible and easy to configure from a single entry point.  
 It should be compatible with Dependency Inversion principles if not directly implementing them.  
 All aspects of the language should be open to modification by the final user, who is assumed to know best.
