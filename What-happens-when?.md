@@ -61,6 +61,10 @@ Its state is managed through various registers.
 This is when the compile-time state of a goal is unified with the VM's current environment (via the arguments register).  
 This is when dynamic predicates are resolved and matched against the knowledge base (if they have static clauses, those are compiled as expected and the result is branched with a node that will resolve only the dynamic clauses).
 
+### Unification Time
+
+This is when the custom unification logic of Abstract Terms is invoked as a result of a call to `unify/2`.
+
 ### Solution Generation Time
 
 Some large enumerators may optimize solution generation in determinate, non-side-effecting paths by delegating the computation of the value to when that value is actually accessed through an iterator.  
