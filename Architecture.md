@@ -129,6 +129,13 @@ Compilation is divided in roughly three steps:
     1. Static analysis is then performed on the graph, which is optimized and transformed down to the nodes that actually contribute to the solution.
 3. Op Compilation: the optimized graph is finally compiled (and cached) into an `Op` that targets the VM.
 
+## Hooks
+
+Hooks are convenient wrappers for all the logic that is required to run an Ergo query against a VM in C#.
+At their simplest, a hook binds to a user-defined predicate in a specified module and compiles down to an `Op`. This Op can then be set as the VM's query and executed. Hooks handle this very case through the methods `Call` and `CallInteractive` which correspond 1:1 to `Run` and `RunInteractive`.
+
+The `Hook` class provides two powerful static methods: `MarshallDelegate` and `MarshallEvent`. The former is used to combine any delegate with a hook, such that the hook is called automatically when calling the combined delegate. The latter is similar, but it calls the hook whenever an event is raised by temporarily adding the hook to the event's invocation list.
+
 # Shell
 
 The shell is the standard interactive terminal Ergo environment. It provides functionality through [Shell Commands](#Commands) and handles I/O.
